@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>استطلاع الرأي: المعرفة والاتجاهات والممارسات تجاه الطب الحديث والطب التقليدي</title>
+    <style>
+        :root {
+            --primary-color: #0056b3; /* أزرق طبي */
+            --secondary-color: #28a745; /* أخضر للصحة */
+            --bg-color: #f4f7f6;
+            --text-color: #333;
+            --border-color: #ddd;
+            --error-color: #dc3545;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            overflow: hidden;
+            padding: 30px;
+        }
+
+        /* Header & Progress Bar */
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .header h1 {
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .progress-container {
+            width: 100%;
+            background-color: var(--border-color);
+            border-radius: 5px;
+            margin-bottom: 30px;
+            height: 10px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background-color: var(--secondary-color);
+            width: 0%;
+            transition: width 0.4s ease;
+        }
+
+        /* Sections */
+        .step {
+            display: none;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        .step.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-title {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--secondary-color);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        /* Questions */
+        .question-block {
+            margin-bottom: 25px;
+            padding: 15px;
+            background: #f9fbfb;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        .question-block.error {
+            border-color: var(--error-color);
+            background: #fff8f8;
+        }
+
+        .question-label {
+            font-weight: bold;
+            display: block;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .required {
+            color: var(--error-color);
+            margin-right: 5px;
+        }
+
+        /* Form Controls */
+        .options-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .options-group label {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        input[type="radio"], input[type="checkbox"] {
+            margin-left: 10px;
+            transform: scale(1.2);
+            accent-color: var(--primary-color);
+        }
+
+        input[type="text"], textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            font-size: 100%;
+            margin-top: 10px;
+        }
+
+        input[type="text"]:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        /* Range Slider */
+        .range-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-top: 10px;
+        }
+        
+        .range-container input[type="range"] {
+            flex-grow: 1;
+            accent-color: var(--secondary-color);
+        }
+
+        .range-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        /* Likert Scale (1-5) */
+        .likert-scale {
+            display: flex;
+            justify-content: space-between;
+            background: #fff;
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid var(--border-color);
+            margin-top: 10px;
+        }
+        
+        .likert-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .likert-item input {
+            margin-bottom: 5px;
+            margin-left: 0;
+        }
+
+        /* Buttons */
+        .buttons-container {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+
+        button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .btn-prev {
+            background-color: #6c757d;
+            color: white;
+        }
+
+        .btn-next {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-submit {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        /* End Screen */
+        .end-screen {
+            text-align: center;
+        }
+        
+        .end-screen h2 {
+            color: var(--secondary-color);
+        }
+
+        .download-btns {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .download-btns button {
+            background-color: #17a2b8;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .error-msg {
+            color: var(--error-color);
+            font-size: 0.9rem;
+            margin-top: 5px;
+            display: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .container { padding: 15px; }
+            .likert-scale { flex-wrap: wrap; justify-content: center; gap: 15px; }
+            .likert-item { width: 30%; }
+            .header h1 { font-size: 1.2rem; }
+            .buttons-container { flex-direction: column-reverse; gap: 10px; }
+            button { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>استطلاع الرأي: المعرفة والاتجاهات والممارسات تجاه الطب الحديث والطب التقليدي</h1>
+    </div>
+
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <form id="surveyForm">
+        
+        <!-- المقدمة المعدلة -->
+        <div class="step active" id="step0">
+            <h2 class="section-title">مقدمة الاستبيان</h2>
+            <div class="question-block" style="background: transparent; border: none; padding: 0;">
+                <p><strong>السلام عليكم،</strong></p>
+                <p>هذا الاستبيان جزء من دراسة بحثية مقطعية تهدف إلى استطلاع الرأي حول المعرفة والاتجاهات والممارسات تجاه الطب الحديث والطب التقليدي.</p>
+                
+                <ul style="list-style-type: '✓ '; padding-right: 20px;">
+                    <li>الإجابة طوعية وسرية تماماً</li>
+                    <li>البيانات تُستخدم للأغراض البحثية فقط</li>
+                    <li>لا تستغرق أكثر من 10-15 دقيقة</li>
+                </ul>
+                
+                <p><strong>بالنسبة لنا:</strong> طلاب من كلية الطب - كلية الطب والصيدلة وطب الأسنان FACULTE DE MEDECINE, DE PHARMACIE ET D’ODONTO-STOMATOLOGIE جامعة نواكشوط العصرية UNIVERSITE DE NOUAKCHOTT/</p>
+                <p><strong>للاستفسار:</strong> ahmedewedade@gmail.com</p>
+                
+                <p style="color: var(--secondary-color); font-weight: bold; margin-top: 20px;">بالضغط على "تابع" فإنك توافق على المشاركة في هذه الدراسة.</p>
+            </div>
+        </div>
+
+        <!-- القسم 1: البيانات الديموغرافية -->
+        <div class="step" id="step1">
+            <h2 class="section-title">القسم الأول: البيانات الديموغرافية</h2>
+            
+            <div class="question-block" data-required="true">
+                <label class="question-label">1. ما هو عمرك؟ <span class="required">*</span></label>
+                <div class="options-group">
+                    <label><input type="radio" name="q1_age" value="أقل من 18 سنة"> أقل من 18 سنة</label>
+                    <label><input type="radio" name="q1_age" value="18-25 سنة"> 18-25 سنة</label>
+                    <label><input type="radio" name="q1_age" value="26-35 سنة"> 26-35 سنة</label>
+                    <label><input type="radio" name="q1_age" value="36-45 سنة"> 36-45 سنة</label>
+                    <label><input type="radio" name="q1_age" value="46-55 سنة"> 46-55 سنة</label>
+                    <label><input type="radio" name="q1_age" value="أكثر من 55 سنة"> أكثر من 55 سنة</label>
+                </div>
+                <div class="error-msg">يرجى اختيار إجابة.</div>
+            </div>
+
+            <div class="question-block" data-required="true">
+                <label class="question-label">2. ما هو جنسك؟ <span class="required">*</span></label>
+                <div class="options-group">
+                    <label><input type="radio" name="q2_gender" value="ذكر"> ذكر</label>
+                    <label><input type="radio" name="q2_gender" value="أنثى"> أنثى</label>
+                </div>
+                <div class="error-msg">يرجى اختيار إجابة.</div>
+            </div>
+
+            <div class="question-block" data-required="true">
+                <label class="question-label">3. ما هو أعلى مستوى تعليمي أكملته؟ <span class="required">*</span></label>
+                <div class="options-group">
+                    <label><input type="radio" name="q3_education" value="أقل من ثانوي"> أقل من ثانوي</label>
+                    <label><input type="radio" name="q3_education" value="ثانوي"> ثانوي</label>
+                    <label><input type="radio" name="q3_education" value="دبلوم/فني"> دبلوم/فني</label>
+                    <label><input type="radio" name="q3_education" value="بكالوريوس/ليسانس"> بكالوريوس/ليسانس</label>
+                    <label><input type="radio" name="q3_education" value="ماجستير"> ماجستير</label>
+                    <label><input type="radio" name="q3_education" value="دكتوراه"> دكتوراه</label>
+                </div>
+                <div class="error-msg">يرجى اختيار إجابة.</div>
+            </div>
+
+            <div class="question-block" data-required="true">
+                <label class="question-label">4. ما هي مهنتك الحالية؟ <span class="required">*</span></label>
+                <div class="options-group">
+                    <label><input type="radio" name="q4_occupation" value="طالب"> طالب</label>
+                    <label><input type="radio" name="q4_occupation" value="موظف/موظفة حكومي"> موظف/موظفة حكومي</label>
+                    <label><input type="radio" name="q4_occupation" value="موظف/موظفة قطاع خاص"> موظف/موظفة قطاع خاص</label>
+                    <label><input type="radio" name="q4_occupation" value="طبيب/طبيبة"> طبيب/طبيبة</label>
+                    <label><input type="radio" name="q4_occupation" value="ممرض/ممرضة"> ممرض/ممرضة</label>
+                    <label><input type="radio" name="q4_occupation" value="صيدلي/صيدلانية"> صيدلي/صيدلانية</label>
+                    <label><input type="radio" name="q4_occupation" value="ممارس طب تقليدي"> ممارس طب تقليدي</label>
+                    <label><input type="radio" name="q4_occupation" value="باحث/أكاديمي"> باحث/أكاديمي</label>
+                    <label><input type="radio" name="q4_occupation" value="عاطل عن العمل"> عاطل عن العمل</label>
+                    <label><input type="radio" name="q4_occupation" value="آخر" onchange="toggleOther(this, 'q4_other')"> آخر (يرجى التحديد)</label>
+                    <input type="text" id="q4_other" name="q4_occupation_other" style="display:none;" placeholder="حدد مهنتك...">
+                </div>
+                <div class="error-msg">يرجى اختيار إجابة.</div>
+            </div>
+
+            <div class="question-block" data-required="true">
+                <label class="question-label">5. ما هي دولتك/منطقتك؟ <span class="required">*</span></label>
+                <input type="text" name="q5_location" placeholder="مثال: نواكشوط، موريتانيا">
+                <div class="error-msg">هذا الحقل مطلوب.</div>
+            </div>
+
+            <div class="question-block" data-required="true">
+                <label class="question-label">6. هل تعاني من مرض مزمن (مثل السكري، ضغط الدم، الربو، أمراض القلب)؟ <span class="required">*</span></label>
+                <div class="options-group">
+                    <label><input type="radio" name="q6_chronic" value="لا"> لا</label>
+                    <label><input type="radio" name="q6_chronic" value="نعم، وأتحكم فيه بالعلاج الحديث فقط"> نعم، وأتحكم فيه بالعلاج الحديث فقط (أدوية، مستشفيات)</label>
+                    <label><input type="radio" name="q6_chronic" value="نعم، وأتحكم فيه بالعلاج التقليدي فقط"> نعم، وأتحكم فيه بالعلاج التقليدي فقط (أعشاب، كي، حجامة)</label>
+                    <label><input type="radio" name="q6_chronic" value="نعم، وأستخدم العلاجين معاً"> نعم، وأستخدم العلاجين معاً</label>
+                </div>
+                <div class="error-msg">يرجى اختيار إجابة.</div>
+            </div>
+        </div>
+
+        <!-- القسم 2: المعرفة -->
+        <div class="step" id="step2">
+            <h2 class="section-title">القسم الثاني: المعرفة بالطب الحديث والطب التقليدي</h2>
+            <p>أجب بـ: صح ✓ / خطأ ✗ / لا أعرف</p>
+
+            <div class="question-block" data-required="true">
+                <label class="question-label">7أ. الطب التقليدي يشمل الأعشاب، الوخز بالإبر، والوخز بالنار <span class="required">*</span></label>
+                <div class="options-group" style="flex-direction: row; gap: 20px;">
+                    <label><input type="radio" name="q7a" value="صح"> صح</label>
+                    <label><input type="radio" name="q7a" value="خطأ"> خطأ</label>
+                    <label><input type="radio" name="q7a" value="لا أعرف"> لا أعرف</label>
+                </div>
+                <div class="error-msg">يرجى اختيار إجابة.</div>
+            </div>
+
+            <div class="question-block" data-required="true">
+                <label class="question-label">7ب. الطب الحديث يعتمد على الأدوية المصنعة والعمليات الجراحية <span class="required">*</span></label>
+                <div class="options-group" style="flex-direction: row; gap: 20px;">
+                    <label><input type="radio" name="q7b" value="صح"> صح</label><label><input type="radio" name="q7b" value="خطأ"> خطأ</label><label><input type="radio" name="q7b" value="لا أعرف"> لا أعرف</label>
+                </div>
+                <div class="error-msg">يرجى اختيار إجابة.</div>
+            </div>
+
+            <div class="question-block" data-required="true">
+                <label class="question-label">7ج. الطب التقليدي معترف به من منظمة الصحة العالمية (WHO) <span class="required">*</span></label>
+                <div class="options-group" style="flex-direction: row; gap: 20px;">
+                    <label><input type="radio" name="q7c" value="صح"> صح</label><label><input type="radio" name="q7c" value="خطأ"> خطأ</label><label><input type="radio" name="q7c" value="لا أعرف"> لا أعرف</label>
+                </div>
+                <div class="error-msg">يرجى اختيار إجابة.</div>
+            </div>
+
+            <div class="question-block" data-required="true">
+                <label class="question-label">7د. بعض الأدوية الحديثة مشتقة من أعشاب طبية <span class="required">*</span></label>
+                <div class="options-group" style="flex-direction: row; gap: 20px;">
+                    <label><input type="radio" name="q7d" value="صح"> صح</label><label><input type="radio" name="q7d" value="خطأ"> خطأ</label><label><input type="radio" name="q7d" value="لا أعرف"> لا أعرف</label>
+                </div>
+                <div class="error-msg">يرجى اختيار إجابة.</div>
+            </div>
+
+            <div class="question-block" data-required="true">
+                <label class="question-label">7هـ. الطب التقليدي آمن تماماً ولا توجد له آثار جانبية <span class="required">*</span></label>
+                <div class="options-group" style="flex-direction: row; gap: 20px;">
+                    <label><input type="radio" name="q7e" value="صح"> صح</label><label><input type="radio" name="q7e" value="خطأ"> خطأ</label><label><input type="radio" name="q7e" value="لا أعرف"> لا أعرف</label>
+                </div>
+                <div class="error-msg">يرجى اختيار إجابة.</div>
+            </div>
+
+            <div class="question-block" data-required="true">
+                <label class="question-label">8. ما هي الأمراض التي يمكنك علاجها بالطب التقليدي حسب معرفتك؟ (اختر كل ما ينطبق) <span class="required">*</span></label>
+                <div class="options-group">
+                    <label><input type="checkbox" name="q8_diseases" value="نزلات البرد والسعال"> نزلات البرد والسعال</label>
+                    <label><input type="checkbox" name="q8_diseases" value="مشاكل الهضم"> مشاكل الهضم (عسر هضم، إمساك)</label>
+                    <label><input type="checkbox" name="q8_diseases" value="آلام المفاصل والعضلات"> آلام المفاصل والعضلات</label>
+                    <label><input type="checkbox" name="q8_diseases" value="السكري"> السكري</label>
+                    <label><input type="checkbox" name="q8_diseases" value="ارتفاع ضغط الدم"> ارتفاع ضغط الدم</label>
+                    <label><input type="checkbox" name="q8_diseases" value="السرطان"> السرطان</label>
+                    <label><input type="checkbox" name="q8_diseases" value="الأمراض الجلدية"> الأمراض الجلدية</label>
+                    <label><input type="checkbox" name="q8_diseases" value="التوتر والقلق"> التوتر والقلق</label>
+                    <label><input type="checkbox" name="q8_diseases" value="لا أعرف"> لا أعرف</label>
+                    <label><input type="checkbox" value="آخر" onchange="toggleOther(this, 'q8_other')"> آخر:</label>
+                    <input type="text" id="q8_other" name="q8_diseases_other" style="display:none;" placeholder="حدد...">
+                </div>
+                <div class="error-msg">يرجى اختيار إجابة واحدة على الأقل.</div>
+            </div>
+
+            <div class="question-block" data-required="true">
+                <label class="question-label">9أ. ما مدى معرفتك بالأعشاب الطبية الشائعة في منطقتك؟ <span class="required">*</span></label>
+                <div class="range-container">
+                    <span>1</span>
+                    <input type="range" name="q9a_knowledge" min="1" max="5" value="3">
+                    <span>5</span>
+                </div>
+                <div class="range-labels">
+                    <span>لا أعرف شيئاً</span>
+                    <span>أعرف الكثير جداً</span>
+                </div>
+            </div>
+
+            <div class="question-block" data-required="true">
+                <label class="question-label">9ب. ما مدى معرفتك بالتفاعلات بين الأعشاب والأدوية الحديثة؟ <span class="required">*</span></label>
+                <div class="range-container"><span>1</span><input type="range" name="q9b_knowledge" min="1" max="5" value="3"><span>5</span></div>
+                <div class="range-labels"><span>لا أعرف شيئاً</span><span>أعرف الكثير جداً</span></div>
+            </div>
+
+            <div class="question-block" data-required="true">
+                <label class="question-label">9ج. ما مدى معرفتك بالجرعات الآمنة للعلاجات التقليدية؟ <span class="required">*</span></label>
+                <div class="range-container"><span>1</span><input type="range" name="q9c_knowledge" min="1" max="5" value="3"><span>5</span></div>
+                <div class="range-labels"><span>لا أعرف شيئاً</span><span>أعرف الكثير جداً</span></div>
+            </div>
+
+            <div class="question-block" data-required="true">
+                <label class="question-label">9د. ما مدى معرفتك بالشهادات المعتمدة لممارسي الطب التقليدي؟ <span class="required">*</span></label>
+                <div class="range-container"><span>1</span><input type="range" name="q9d_knowledge" min="1" max="5" value="3"><span>5</span></div>
+                <div class="range-labels"><span>لا أعرف شيئاً</span><span>أعرف الكثير جداً</span></div>
+            </div>
+        </div>
+
+        <!-- القسم 3: الاتجاهات والمواقف -->
+        <div class="step" id="step3">
+            <h2 class="section-title">القسم الثالث: اتجاهاتك ومواقفك</h2>
+            <p><strong>مفتاح الإجابة:</strong> 1 = غير موافق تماماً، 2 = غير موافق، 3 = محايد، 4 = موافق، 5 = موافق تماماً</p>
+
+            <script>
+                const likertQuestions = [
+                    {id: 'q10a', text: '10أ. الطب التقليدي فعال في علاج الأمراض المزمنة'},
+                    {id: 'q10b', text: '10ب. الطب الحديث أكثر أماناً من الطب التقليدي'},
+                    {id: 'q10c', text: '10ج. الطب التقليدي أرخص من الطب الحديث'},
+                    {id: 'q10d', text: '10د. الطب التقليدي أكثر طبيعية وأقل كيميائية'},
+                    {id: 'q10e', text: '10هـ. يجب دمج الطب التقليدي مع الطب الحديث في المستشفيات'},
+                    {id: 'q10f', text: '10و. أطباؤنا الحديثون لديهم معرفة كافية بالطب التقليدي'},
+                    {id: 'q10g', text: '10ز. الطب التقليدي جزء من تراثي وثقافتي'},
+                    {id: 'q10h', text: '10ح. أثق بالطب التقليدي أكثر من الطب الحديث للعلاج الوقائي'},
+                    {id: 'q10i', text: '10ط. أثق بالطب الحديث أكثر من الطب التقليدي للعلاج الحاد (الطوارئ)'},
+                    {id: 'q10j', text: '10ي. الطب التقليدي يجب أن يكون مغطى بالتأمين الصحي'},
+                    {id: 'q10k', text: '10ك. الشباب يفضلون الطب الحديث على التقليدي'},
+                    {id: 'q10l', text: '10ل. الطب التقليدي يحتاج إلى تنظيم ورقابة حكومية'}
+                ];
+
+                likertQuestions.forEach(q => {
+                    document.write(`
+                        <div class="question-block" data-required="true">
+                            <label class="question-label">${q.text} <span class="required">*</span></label>
+                            <div class="likert-scale">
+                                <label class="likert-item"><input type="radio" name="${q.id}" value="1"> 1</label>
+                                <label class="likert-item"><input type="radio" name="${q.id}" value="2"> 2</label>
+                                <label class="likert-item"><input type="radio" name="${q.id}" value="3"> 3</label>
+                                <label class="likert-item"><input type="radio" name="${q.id}" value="4"> 4</label>
+                                <label class="likert-item"><input type="radio" name="${q.id}" value="5"> 5</label>
+                            </div>
+                            <div class="error-msg">يرجى اختيار إجابة.</div>
+                        </div>
+                    `);
+                });
+            </script>
+        </div>
+
+        <!-- القسم 4: الممارسات -->
+        <div class="step" id="step4">
+            <h2 class="section-title">القسم الرابع: ممارساتك واستخدامك</h2>
+
+            <div class="question-block" data-required="true">
+                <label class="question-label">11. في آخر 12 شهراً، هل استخدمت أي من العلاجات التالية؟ (اختر كل ما ينطبق) <span class="required">*</span></label>
+                <div class="options-group">
+                    <label><input type="checkbox" name="q11_treatments" value="أدوية مصنعة من الصيدلية"> أدوية مصنعة من الصيدلية/المستشفى (طب حديث)</label>
+                    <label><input type="checkbox" name="q11_treatments" value="أعشاب طبية"> أعشاب طبية</label>
+                    <label><input type="checkbox" name="q11_treatments" value="دهون/زيوت طبيعية"> دهون/زيوت طبيعية (زيت حبة البركة، زيت الزيتون، إلخ)</label>
+                    <label><input type="checkbox" name="q11_treatments" value="الوخز بالإبر"> الوخز بالإبر</label>
+                    <label><input type="checkbox" name="q11_treatments" value="الكي/الوخز بالنار"> الكي/الوخز بالنار</label>
+                    <label><input type="checkbox" name="q11_treatments" value="الحجامة"> الحجامة</label>
+                    <label><input type="checkbox" name="q11_treatments" value="الوصفات الشعبية"> الوصفات الشعبية/الجدية</label>
+                    <label><input type="checkbox" name="q11_treatments" value="مكملات غذائية عشبية"> مكملات غذائية عشبية</label>
+                    <label><input type="checkbox" name="q11_treatments" value="لم أستخدم أي علاج"> لم أستخدم أي علاج</label>
+                    <label><input type="checkbox" value="آخر" onchange="toggleOther(this, 'q11_other')"> آخر:</label>
+                    <input type="text" id="q11_other" name="q11_treatments_other" style="display:none;" placeholder="حدد...">
+                </div>
+                <div class="error-msg">يرجى اختيار إجابة واحدة على الأقل.</div>
+            </div>
+
+            <div class="question-block" data-required="true">
+                <label class="question-label">12. متى تفضل استخدام الطب التقليدي؟ (اختر كل ما ينطبق) <span class="required">*</span></label>
+                <div class="options-group">
+                    <label><input type="checkbox" name="q12_preference" value="كعلاج أولي للأمراض البسيطة"> كعلاج أولي للأمراض البسيطة (برد، صداع، إلخ)</label>
+                    <label><input type="checkbox" name="q12_preference" value="عندما يفشل الطب الحديث"> عندما يفشل الطب الحديث</label>
+                    <label><input type="checkbox" name="q12_preference" value="للوقاية وتقوية المناعة"> للوقاية من الأمراض وتقوية المناعة</label>
+                    <label><input type="checkbox" name="q12_preference" value="للأمراض المزمنة"> للأمراض المزمنة (سكري، ضغط، إلخ)</label>
+                    <label><input type="checkbox" name="q12_preference" value="لأمراض الأطفال"> لأمراض الأطفال</label>
+                    <label><input type="checkbox" name="q12_preference" value="عندما يكون الطب الحديث مكلفاً"> عندما يكون الطب الحديث مكلفاً</label>
+                    <label><input type="checkbox" name="q12_preference" value="عندما ينصح به الأهل"> عندما ينصح به الأهل/الأصدقاء</label>
+                    <label><input type="checkbox" name="q12_preference" value="عندما أتوفر على وقت أقل"> عندما أتوفر على وقت أقل للطب التقليدي</label>
+                    <label><input type="checkbox" name="q12_preference" value="لا أستخدم الطب التقليدي أبداً"> لا أستخدم الطب التقليدي أبداً</label>
+                    <label><input type="checkbox" value="آخر" onchange="toggleOther(this, 'q12_other')"> آخر:</label>
+                    <input type="text" id="q12_other" name="q12_preference_other" style="display:none;" placeholder="حدد...">
+                </div>
+                <div class="error-msg">يرجى اختيار إجابة واحدة على الأقل.</div>
+            </div>
+
+            <div class="question-block" data-required="true">
+                <label class="question-label">13. من أين تحصل على معلوماتك عن الطب التقليدي؟ (اختر كل ما ينطبق) <span class="required">*</span></label>
+                <div class="options-group">
+                    <label><input type="checkbox" name="q13_sources" value="الأهل والجَدّات"> الأهل والجَدّات</label>
+                    <label><input type="checkbox" name="q13_sources" value="الأصدقاء"> الأصدقاء</label>
+                    <label><input type="checkbox" name="q13_sources" value="الإنترنت"> الإنترنت/وسائل التواصل الاجتماعي</label>
+                    <label><input type="checkbox" name="q13_sources" value="الكتب/المجلات"> الكتب/المجلات</label>
+                    <label><input type="checkbox" name="q13_sources" value="الطبيب"> الطبيب/المختص الصحي</label>
+                    <label><input type="checkbox" name="q13_sources" value="التلفزيون"> التلفزيون/القنوات الفضائية</label>
+                    <label><input type="checkbox" name="q13_sources" value="اليوتيوب/البودكاست"> اليوتيوب/البودكاست</label>
+                    <label><input type="checkbox" name="q13_sources" value="لا أحصل على أي معلومات"> لا أحصل على أي معلومات</label>
+                    <label><input type="checkbox" value="آخر" onchange="toggleOther(this, 'q13_other')"> آخر:</label>
+                    <input type="text" id="q13_other" name="q13_sources_other" style="display:none;" placeholder="حدد...">
+                </div>
+                <div class="error-msg">يرجى اختيار إجابة واحدة على الأقل.</div>
+            </div>
+
+            <div class="question-block" data-required="true">
+                <label class="question-label">14. كم مرة تستخدم الطب التقليدي في السنة تقريباً؟ <span class="required">*</span></label>
+                <div class="options-group">
+                    <label><input type="radio" name="q14_frequency" value="لا أستخدمه أبداً"> لا أستخدمه أبداً</label>
+                    <label><input type="radio" name="q14_frequency" value="مرة واحدة فقط"> مرة واحدة فقط</label>
+                    <label><input type="radio" name="q14_frequency" value="1-3 مرات"> 1-3 مرات</label>
+                    <label><input type="radio" name="q14_frequency" value="4-6 مرات"> 4-6 مرات</label>
+                    <label><input type="radio" name="q14_frequency" value="7-12 مرة"> 7-12 مرة</label>
+                    <label><input type="radio" name="q14_frequency" value="أكثر من 12 مرة"> أكثر من 12 مرة (شهرياً تقريباً)</label>
+                </div>
+                <div class="error-msg">يرجى اختيار إجابة.</div>
+            </div>
+
+            <div class="question-block" data-required="true">
+                <label class="question-label">15. هل أخبرت طبيبك الحديث (المعتمد) عن استخدامك للطب التقليدي؟ <span class="required">*</span></label>
+                <div class="options-group">
+                    <label><input type="radio" name="q15_tell_doctor" value="نعم، دائماً"> نعم، دائماً</label>
+                    <label><input type="radio" name="q15_tell_doctor" value="أحياناً"> أحياناً</label>
+                    <label><input type="radio" name="q15_tell_doctor" value="نادراً"> نادراً</label>
+                    <label><input type="radio" name="q15_tell_doctor" value="لا، أبداً"> لا، أبداً</label>
+                    <label><input type="radio" name="q15_tell_doctor" value="لا أذهب إلى طبيب حديث"> لا أذهب إلى طبيب حديث</label>
+                </div>
+                <div class="error-msg">يرجى اختيار إجابة.</div>
+            </div>
+
+            <div class="question-block">
+                <label class="question-label">16. ما هي أسباب عدم إخبار الطبيب عن استخدامك للطب التقليدي؟ (اختر كل ما ينطبق) <span style="color:gray;font-size:0.8rem;">(اختياري)</span></label>
+                <div class="options-group">
+                    <label><input type="checkbox" name="q16_reasons" value="الطبيب لا يهتم"> الطبيب لا يهتم بهذا الموضوع</label>
+                    <label><input type="checkbox" name="q16_reasons" value="أخاف من رد فعل الطبيب"> أخاف من رد فعل الطبيب السلبي</label>
+                    <label><input type="checkbox" name="q16_reasons" value="لا أعتقد أنه مهم"> لا أعتقد أن ذلك مهم للطبيب</label>
+                    <label><input type="checkbox" name="q16_reasons" value="الطبيب لا يعرف"> الطبيب لا يعرف عن الطب التقليدي</label>
+                    <label><input type="checkbox" name="q16_reasons" value="أنوي التوقف"> أنوي التوقف عن استخدامه</label>
+                    <label><input type="checkbox" name="q16_reasons" value="لا ينطبق"> لا ينطبق (أخبرت الطبيب)</label>
+                    <label><input type="checkbox" value="آخر" onchange="toggleOther(this, 'q16_other')"> آخر:</label>
+                    <input type="text" id="q16_other" name="q16_reasons_other" style="display:none;" placeholder="حدد...">
+                </div>
+            </div>
+        </div>
+
+        <!-- القسم 5: أسئلة مفتوحة -->
+        <div class="step" id="step5">
+            <h2 class="section-title">القسم الخامس: آراؤك الإضافية (اختياري)</h2>
+            <p>إجاباتك هنا ستساعد في فهم أفضل لوجهة نظرك.</p>
+
+            <div class="question-block">
+                <label class="question-label">17. ما هي أهم مزايا الطب التقليدي حسب رأيك؟</label>
+                <textarea name="q17_advantages" rows="4" placeholder="اكتب رأيك هنا..."></textarea>
+            </div>
+
+            <div class="question-block">
+                <label class="question-label">18. ما هي أهم مخاطر الطب التقليدي التي تقلقك？</label>
+                <textarea name="q18_risks" rows="4" placeholder="اكتب رأيك هنا..."></textarea>
+            </div>
+
+            <div class="question-block">
+                <label class="question-label">19. ما هي التوصيات التي تقترحها لتحسين العلاقة بين الطب الحديث والطب التقليدي؟</label>
+                <textarea name="q19_recommendations" rows="4" placeholder="اكتب رأيك هنا..."></textarea>
+            </div>
+        </div>
+
+        <!-- شاشة النهاية -->
+        <div class="step end-screen" id="step6">
+            <h2>تم إرسال إجاباتك بنجاح!</h2>
+            <p>شكراً جزيلاً لمشاركتك وقتك الثمين في هذا البحث العلمي.</p>
+            
+            <div class="download-btns">
+                <button type="button" onclick="downloadJSON()">
+                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5z"/><path d="M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V1.5a.5.5 0 0 0-1 0v8.793L5.354 8.146a.5.5 0 1 0-.708.708l3 3z"/></svg>
+                    تحميل كـ JSON
+                </button>
+                <button type="button" onclick="downloadCSV()">
+                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5z"/><path d="M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V1.5a.5.5 0 0 0-1 0v8.793L5.354 8.146a.5.5 0 1 0-.708.708l3 3z"/></svg>
+                    تحميل كـ CSV
+                </button>
+            </div>
+            <button type="button" onclick="location.reload()" style="margin-top: 30px; background-color: #6c757d;">بدء استبيان جديد</button>
+        </div>
+
+        <div class="buttons-container" id="navButtons">
+            <button type="button" id="prevBtn" class="btn-prev" onclick="nextPrev(-1)" style="display:none;">السابق</button>
+            <button type="button" id="nextBtn" class="btn-next" onclick="nextPrev(1)">تابع</button>
+        </div>
+
+    </form>
+</div>
+
+<script>
+    let currentStep = 0;
+    const steps = document.querySelectorAll(".step");
+    
+    window.onload = () => {
+        showStep(currentStep);
+        const savedData = localStorage.getItem('surveyProgress');
+        if(savedData) {
+            console.log("يوجد بيانات محفوظة مسبقاً في المتصفح");
+        }
+    };
+
+    function showStep(n) {
+        steps.forEach((step, index) => {
+            step.classList.remove("active");
+            if (index === n) step.classList.add("active");
+        });
+
+        const prevBtn = document.getElementById("prevBtn");
+        const nextBtn = document.getElementById("nextBtn");
+
+        if (n === 0) {
+            prevBtn.style.display = "none";
+            nextBtn.innerHTML = "تابع";
+        } else {
+            prevBtn.style.display = "inline-block";
+        }
+
+        if (n === (steps.length - 2)) {
+            nextBtn.innerHTML = "إرسال الاستبيان";
+            nextBtn.classList.remove("btn-next");
+            nextBtn.classList.add("btn-submit");
+        } else if (n > 0) {
+            nextBtn.innerHTML = "التالي";
+            nextBtn.classList.remove("btn-submit");
+            nextBtn.classList.add("btn-next");
+        }
+
+        if (n === steps.length - 1) {
+            document.getElementById("navButtons").style.display = "none";
+        }
+
+        updateProgress(n);
+    }
+
+    function updateProgress(n) {
+        const totalSteps = steps.length - 1; 
+        const progress = (n / totalSteps) * 100;
+        document.getElementById("progressBar").style.width = progress + "%";
+    }
+
+    function nextPrev(n) {
+        if (n == 1 && !validateForm()) return false;
+        
+        saveToLocal(); 
+        currentStep = currentStep + n;
+        
+        if (currentStep >= steps.length - 1) {
+            showStep(currentStep);
+            saveFinalData();
+            return false;
+        }
+        
+        showStep(currentStep);
+        window.scrollTo(0, 0);
+    }
+
+    function validateForm() {
+        let valid = true;
+        const currentActiveStep = steps[currentStep];
+        const requiredBlocks = currentActiveStep.querySelectorAll('.question-block[data-required="true"]');
+        
+        requiredBlocks.forEach(block => {
+            block.classList.remove('error');
+            const errorMsg = block.querySelector('.error-msg');
+            if(errorMsg) errorMsg.style.display = 'none';
+
+            const radios = block.querySelectorAll('input[type="radio"]');
+            const checkboxes = block.querySelectorAll('input[type="checkbox"]');
+            const textInputs = block.querySelectorAll('input[type="text"]:not([style*="display: none"])');
+            
+            let isAnswered = false;
+
+            if (radios.length > 0) {
+                radios.forEach(r => { if(r.checked) isAnswered = true; });
+            } else if (checkboxes.length > 0) {
+                checkboxes.forEach(c => { if(c.checked) isAnswered = true; });
+            } else if (textInputs.length > 0) {
+                textInputs.forEach(t => { if(t.value.trim() !== '') isAnswered = true; });
+            } else {
+                isAnswered = true; 
+            }
+
+            if (!isAnswered) {
+                block.classList.add('error');
+                if(errorMsg) errorMsg.style.display = 'block';
+                valid = false;
+            }
+        });
+
+        return valid;
+    }
+
+    function toggleOther(checkboxOrRadio, inputId) {
+        const inputField = document.getElementById(inputId);
+        if (checkboxOrRadio.checked) {
+            inputField.style.display = "block";
+            inputField.setAttribute("required", "true");
+        } else {
+            inputField.style.display = "none";
+            inputField.removeAttribute("required");
+            inputField.value = ""; 
+        }
+    }
+
+    function getFormData() {
+        const form = document.getElementById('surveyForm');
+        const formData = new FormData(form);
+        const data = {};
+        
+        for (let [key, value] of formData.entries()) {
+            if (data[key]) {
+                if (!Array.isArray(data[key])) {
+                    data[key] = [data[key]];
+                }
+                data[key].push(value);
+            } else {
+                data[key] = value;
+            }
+        }
+        
+        const ranges = document.querySelectorAll('input[type="range"]');
+        ranges.forEach(range => {
+            data[range.name] = range.value;
+        });
+
+        return data;
+    }
+
+    function saveToLocal() {
+        const data = getFormData();
+        localStorage.setItem('surveyProgress', JSON.stringify(data));
+    }
+
+    let finalSurveyData = {};
+
+    function saveFinalData() {
+        finalSurveyData = getFormData();
+        localStorage.removeItem('surveyProgress'); 
+        console.log("تم جمع البيانات:", finalSurveyData);
+    }
+
+    function downloadJSON() {
+        const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(finalSurveyData, null, 2));
+        const downloadAnchorNode = document.createElement('a');
+        downloadAnchorNode.setAttribute("href", dataStr);
+        downloadAnchorNode.setAttribute("download", "survey_results.json");
+        document.body.appendChild(downloadAnchorNode);
+        downloadAnchorNode.click();
+        downloadAnchorNode.remove();
+    }
+
+    function downloadCSV() {
+        let csvContent = '\uFEFF'; 
+        csvContent += "السؤال,الإجابة\n";
+        
+        for (const key in finalSurveyData) {
+            let value = finalSurveyData[key];
+            if (Array.isArray(value)) {
+                value = value.join(' | '); 
+            }
+            value = String(value).replace(/\n/g, " ").replace(/"/g, '""');
+            csvContent += `"${key}","${value}"\n`;
+        }
+
+        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.setAttribute("href", url);
+        link.setAttribute("download", "survey_results.csv");
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+    }
+</script>
+
+</body>
+</html>
